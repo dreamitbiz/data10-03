@@ -13,6 +13,9 @@
   else root.DRLogic = factory(root.DRGlyphRef);
 })(typeof self !== 'undefined' ? self : this, function (GLYPH_REF) {
   'use strict';
+  /* 판(版) — index.html 의 ?v= · app.js 의 APP_VERSION 과 같아야 합니다(scripts/bump-version.mjs 로 함께 올림).
+     브라우저가 옛 logic.js 와 새 app.js 를 섞어 쓰면 app.js 가 이 값을 보고 계산을 멈춥니다. */
+  var VERSION = '2026-10-27.1';
 
   /* ── 1. 도우미·기하 ─────────────────────────────────────────── */
   var PT2MM = 25.4 / 72;
@@ -1980,6 +1983,7 @@
   function docKey(name, size) { return str(name) + '|' + (Number(size) || 0); }
 
   return {
+    VERSION: VERSION,
     PT2MM: PT2MM, mm: mm, toPt: toPt, round: round, box: box, union: union, pad: pad, inBox: inBox, boxDist: boxDist, ptBoxDist: ptBoxDist, boxOverlap: boxOverlap, dist: dist, center: center,
     mul: mul, unspace: unspace, textCap: textCap, pdfTextItems: pdfTextItems, pathsFromOpList: pathsFromOpList, readOutlineText: readOutlineText, strokeSymbols: strokeSymbols, readStrokeText: readStrokeText, _readStrokeGlyph: readStrokeGlyph, strokeTemplates: strokeTemplates, strokeShapes: strokeShapes, _assembleGlyphs: assembleGlyphs, _readGlyphGroup: readGlyphGroup, glyphTemplates: glyphTemplates, findCircles: findCircles, findWeldTriangles: findWeldTriangles,
     normText: normText, groupTokens: groupTokens, classifyToken: classifyToken, isoFit: isoFit, GDT: GDT, CATS: CATS,

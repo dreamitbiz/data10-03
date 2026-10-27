@@ -598,6 +598,13 @@ test('목표 1(풍선 없음)·목표 2(풍선 있음) 일치율 — 예시에�
   assert.equal(got.B2.byCat['용접'].exact, 3);
 });
 
+const { versions } = await import('../scripts/bump-version.mjs');
+test('판 맞추기 — index.html ?v= · logic.js · app.js 가 같은 판 (scripts/bump-version.mjs)', () => {
+  const v = versions();
+  assert.equal(v.logic, L.VERSION, 'logic.js VERSION'); assert.equal(v.app, L.VERSION, 'app.js APP_VERSION');
+  assert.ok(v.html.length >= 10 && v.html.every(x => x === L.VERSION), 'index.html 의 모든 js·css 에 ?v=' + L.VERSION + ' — ' + JSON.stringify(v.html));
+});
+
 for (const [name, fn] of queue) {
   if (name === null) { console.log('\n' + fn); continue; }
   try { await fn(); passed++; console.log('  ok  ' + name); }
